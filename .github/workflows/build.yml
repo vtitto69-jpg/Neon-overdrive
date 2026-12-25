@@ -8,7 +8,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Estrai ZIP
-        run: unzip -o neon-overdrive-native-android.zip -x ".github/*"
+        run: unzip -o neon-overdrive-native-android.zip -x ".github/*" && python3 -c "p='app/src/main/java/com/gemini/neonoverdrive/MainActivity.kt';s=open(p).read();s=s.replace('1fms'+chr(10)+'RES','1fms'+chr(92)+'nRES').replace('R/S'+chr(10)+'%s','R/S'+chr(92)+'n%s').replace('%06d'+chr(10)+'RIATTIVA','%06d'+chr(92)+'nRIATTIVA');open(p,'w').write(s)"
+        
       - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
